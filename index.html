@@ -196,7 +196,7 @@
 <script type="module">
 import { compareDefault, NEAR_TERM_MONTHS } from "./default-order.js";
 
-// ---- Curated baseline deal list (2021 – Oct 2026) ----
+// ---- Curated baseline deal list (2021 – Nov 2026) ----
 // Each deal: borrower, type, amount, currency, value_eur (EUR millions), lenders, date, year,
 // purpose, source, confidence, tenor_y, wb_status, coal_excluded, tenor_inferred?
 // status / instrument / successor are filled from ROW_FACTS (default: outstanding bank loan).
@@ -653,6 +653,19 @@ const DEALS = [
 
   // GEVORKYAN, a.s. — Slovak powder-metallurgy manufacturer, Vlkanová, listed on the Prague Stock Exchange. EUR bond due 30 Oct 2031; classified as a bond in ROW_FACTS.
   { borrower: "GEVORKYAN, a.s.", type: "Refinancing", amount: "€30m 7.39% fixed-rate bonds due 30 Oct 2031 (ISIN CZ0003588287)", currency: "EUR", value_eur: 30, lenders: "Bond investors (PSE Regulated Market listing)", date: "30 Oct 2026", year: 2026, purpose: "Refinances €30m 4.5% bonds maturing Nov 2026", source: "https://www.pse.cz/en/detail/CZ0003588287", confidence: "Confirmed", tenor_y: 5, signed_iso: "2026-10-30", wb_status: "opportunity", coal_excluded: false },
+
+  // ===== Nov 2026 additions — KOTVA, PPF Telecom backstop, Správa železnic EIB, Logis One Park =====
+  // Generali — UniCredit development and investment financing for the KOTVA reconstruction, Náměstí Republiky. Tenor not disclosed.
+  { borrower: "Generali (KOTVA department store, Náměstí Republiky, Prague 1)", type: "Real Estate", amount: "€150m development and investment financing", currency: "EUR", value_eur: 150, lenders: "UniCredit Bank Czech Republic and Slovakia", date: "Nov 2026", year: 2026, purpose: "Reconstruction of KOTVA into a ~30,000 sqm destination department store, reopening planned 2028. Tenor not disclosed — 5y inferred (CRE term loan)", source: "https://www.property-forum.eu/news/unicredit-finances-eur150-million-kotva-reconstruction-in-prague/22483", confidence: "Confirmed", tenor_y: 5, signed_iso: "2026-11-16", wb_status: "opportunity", coal_excluded: false, tenor_inferred: true },
+
+  // PPF Telecom Holdings — committed senior term loan refinancing CETIN Group's Apr 2027 Eurobond; the undrawn backstop is cancelled. Lenders and tenor not disclosed.
+  { borrower: "PPF Telecom Holdings B.V. (parent of CETIN Group N.V.)", type: "Refinancing", amount: "€500m committed senior term loan facility", currency: "EUR", value_eur: 500, lenders: "Not disclosed", date: "Nov 2026", year: 2026, purpose: "Refinancing of CETIN Group's €500m Eurobond due 14 Apr 2027; replaces CETIN's undrawn €500m backstop facility, now cancelled. Tenor not disclosed — 5y placeholder", source: "https://www.cetin.eu/documents/d/guest/20261109-cetin-group-backstop-cancellation_ia", confidence: "Confirmed", tenor_y: 5, signed_iso: "2026-11-09", wb_status: "opportunity", coal_excluded: false, tenor_inferred: true },
+
+  // EIB → Správa železnic — €1,025m second tranche (project 20230914). Distinct from the 2023–2025 tranches. Tenor follows the existing EIB/SŽ rows (15y).
+  { borrower: "Správa železnic (Czech rail infrastructure)", type: "Project/Infra", amount: "€1,025m (second tranche; programme signed total €1,230.7m)", currency: "EUR", value_eur: 1025, lenders: "European Investment Bank", date: "Nov 2026", year: 2026, purpose: "TEN-T and regional rail upgrade, modernisation and renewal, plus maintenance vehicles and equipment (EIB project 20230914)", source: "https://www.eib.org/en/projects/all/20230914", confidence: "Confirmed", tenor_y: 15, signed_iso: "2026-11-18", wb_status: "opportunity", coal_excluded: false },
+
+  // IAD Investments — Phase 1 portfolio development financing for Logis One Park, Valaliky near Košice. Tenor not disclosed.
+  { borrower: "IAD Investments (Logis One Park Košice, Slovakia)", type: "Real Estate", amount: "€155m portfolio development financing", currency: "EUR", value_eur: 155, lenders: "Slovenská sporiteľňa (lead), Tatra banka", date: "Nov 2026", year: 2026, purpose: "Phase 1 of Logis One Park in Valaliky near the Volvo plant: 10 logistics/industrial halls (~230,000 sqm) + service building. Tenor not disclosed — 5y inferred (CRE term loan)", source: "https://www.dentons.com/en/about-dentons/news-events-and-awards/news/2026/november/dentons-advises-financing-banks-on-logis-one-park-kosice-development", confidence: "Confirmed", tenor_y: 5, signed_iso: "2026-11-05", wb_status: "opportunity", coal_excluded: false, tenor_inferred: true },
 ];
 
 // Rows that are not a plain outstanding bank loan, plus ids other rows point at.
@@ -735,8 +748,8 @@ function applyRowFacts() {
 }
 applyRowFacts();
 
-const DATA_AS_OF = "2026-10-31";
-const BUILD = "2026-11-01.1";
+const DATA_AS_OF = "2026-11-30";
+const BUILD = "2026-12-01.1";
 const NOW = new Date();
 const TODAY = new Date(Date.UTC(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()));
 const LEGACY_FILTER_KEYS = ["cz_loans_lender_v1","cz_loans_filter_v2","cz_loans_year_filter_v1","cz_loans_view_v1","cz_loans_coal_filter_v1","cz_loans_company_v2","cz_loans_group_v1","cz_loans_sort_v1"];
